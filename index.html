@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E31E24">
+<title>Pretzel Burgers | أول برجر بريتزل في مصر</title>
+<meta name="description" content="أول برجر بريتزل في مصر. منيو كامل بأسعار المقاسات، وفروع في إسكندرية والعلمين. اطلب على واتساب.">
+<style>@font-face{font-family:"Aime";src:url(fonts/f1.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:"Aime";src:url(fonts/f2.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+
+/* Pretzel Burgers app page. Every class is prefixed pb- so it cannot match a kit class. */
+.pb-app {
+    --pb-red: #E31E24;
+    --pb-yellow: #FFC72C;
+    --pb-black: #141414;
+    --pb-cream: #FFF7E2;
+    --pb-line: #ECEAE6;
+    margin: -24px calc(-1 * var(--file-pad-x)) -24px;
+    background: #fff;
+    color: var(--pb-black);
+    direction: rtl;
+    font-family: "KMR Melange Grotesk", system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    letter-spacing: 0;
+    -webkit-text-size-adjust: 100%;
+}
+
+.pb-app img { max-width: 100%; }
+
+.pb-app :focus-visible { outline: 2px solid var(--pb-red); outline-offset: 2px; }
+
+/* Header */
+.pb-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--pb-line);
+    backdrop-filter: blur(10px);
+}
+.pb-logo {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--pb-line);
+}
+.pb-brand { display: flex; flex-direction: column; min-width: 0; margin-inline-end: auto; }
+.pb-brand b { font-family: "Aime", system-ui, sans-serif; font-size: 16px; line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; }
+.pb-brand span { font-size: 10.5px; line-height: 1.35; color: #7A7570; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Buttons */
+.pb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.2;
+}
+.pb-btn svg { flex: none; }
+.pb-btn.is-small { min-height: 38px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; gap: 5px; }
+.pb-btn.is-small svg { width: 15px; height: 15px; }
+.pb-btn.is-tall { flex-direction: column; gap: 1px; min-height: 54px; padding: 6px 8px; font-size: 12.5px; }
+.pb-btn.is-tall svg { width: 16px; height: 16px; }
+.pb-btn-yellow { background: var(--pb-yellow); color: var(--pb-black); }
+.pb-btn-red { background: var(--pb-red); color: #fff; }
+.pb-btn-dark { background: var(--pb-black); color: #fff; }
+.pb-btn-line { background: #fff; color: var(--pb-black); border-color: #DEDBD6; }
+.pb-btn-ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.7); backdrop-filter: blur(4px); }
+.pb-num { font-size: 12px; font-weight: 600; letter-spacing: 0.01em; }
+
+/* Hero */
+.pb-hero { position: relative; background: var(--pb-black); }
+.pb-hero img { display: block; width: 100%; height: auto; }
+.pb-hero-body {
+    position: relative;
+    padding: 14px 16px 18px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--pb-red) 0%, #c2181d 62%, #a3131a 100%);
+}
+.pb-kicker {
+    display: inline-block;
+    background: var(--pb-yellow);
+    color: var(--pb-black);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+.pb-hero h1 {
+    margin: 8px 0 2px;
+    font-family: "Aime", system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.pb-hero p { margin: 0 0 12px; font-size: 12px; color: rgba(255, 255, 255, 0.92); letter-spacing: 0.03em; }
+.pb-hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Sections */
+.pb-section { padding: 24px 16px 6px; scroll-margin-top: 60px; }
+.pb-h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-family: "Aime", system-ui, sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+.pb-dot { flex: none; width: 6px; height: 20px; border-radius: 999px; background: var(--pb-red); }
+
+/* Branches */
+.pb-branches { display: grid; gap: 12px; }
+.pb-branch {
+    border: 1px solid var(--pb-line);
+    border-radius: 16px;
+    padding: 14px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(20, 20, 20, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.pb-branch-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pb-branch-head h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.pb-pill { background: var(--pb-cream); color: #8A6B00; border: 1px solid #F3E4B4; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; line-height: 1.6; }
+.pb-addr { margin: 0; font-size: 13px; line-height: 1.65; color: #57524E; }
+.pb-branch-actions { display: grid; gap: 8px; margin-top: 2px; }
+.pb-wa-grid { display: grid; gap: 8px; }
+.pb-wa-grid.is-two { grid-template-columns: 1fr 1fr; }
+
+/* Menu */
+.pb-note {
+    background: var(--pb-black);
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.pb-note p { margin: 0; font-size: 12.5px; line-height: 1.6; }
+.pb-note-combo { color: rgba(255, 255, 255, 0.88); }
+.pb-note-combo b { color: var(--pb-yellow); }
+
+.pb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.pb-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #E4E1DC;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--pb-black);
+}
+
+.pb-cat { scroll-margin-top: 60px; margin-top: 18px; }
+.pb-h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.pb-h3::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--pb-yellow); }
+.pb-items { display: grid; }
+.pb-item { padding: 12px 0; border-bottom: 1px solid #F4F2EF; }
+.pb-item:last-child { border-bottom: 0; padding-bottom: 4px; }
+.pb-item h4 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.pb-item p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.65; color: #6B6660; }
+
+.pb-item.is-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pb-item.is-row h4 { flex: 1 1 auto; min-width: 0; }
+.pb-price-inline {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    padding: 2px 10px;
+    border: 1px solid #F1E4BF;
+    border-radius: 999px;
+    background: var(--pb-cream);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.pb-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+.pb-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 5px 2px 6px;
+    border: 1px solid #F1E4BF;
+    border-radius: 10px;
+    background: var(--pb-cream);
+    line-height: 1.25;
+}
+.pb-size { font-size: 9.5px; font-weight: 600; color: #9A7E2A; letter-spacing: 0.04em; text-transform: uppercase; }
+.pb-amt { font-size: 15px; font-weight: 700; color: var(--pb-black); font-variant-numeric: tabular-nums; }
+.pb-unit { font-size: 9px; font-weight: 500; color: #8A8378; margin-inline-start: 2px; }
+.pb-menu-foot { margin: 16px 0 0; font-size: 11.5px; color: #8A8378; line-height: 1.7; display: grid; }
+
+/* Gallery: two photos per row on a phone */
+.pb-gallery .file-photos { grid-template-columns: 1fr 1fr; gap: 6px; }
+.pb-gallery .file-photos img { aspect-ratio: 1 / 1; border-radius: 10px; }
+
+/* Footer */
+.pb-footer {
+    margin-top: 18px;
+    background: var(--pb-black);
+    color: #fff;
+    padding: 22px 18px 76px;
+    display: grid;
+    gap: 14px;
+}
+.pb-foot-brand { display: flex; align-items: center; gap: 10px; }
+.pb-logo.is-foot { width: 44px; height: 44px; border: 0; }
+.pb-foot-brand b { display: block; font-family: "Aime", system-ui, sans-serif; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+.pb-foot-brand span { display: block; font-size: 11.5px; color: rgba(255, 255, 255, 0.62); }
+.pb-foot-branch { display: grid; gap: 3px; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 12px; }
+.pb-foot-branch b { font-size: 13.5px; }
+.pb-foot-branch span { font-size: 12px; color: rgba(255, 255, 255, 0.72); line-height: 1.6; }
+.pb-foot-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+.pb-foot-nums a { font-size: 12.5px; font-weight: 600; color: var(--pb-yellow); text-decoration: none; font-variant-numeric: tabular-nums; }
+.pb-foot-line { margin: 0; font-size: 11px; letter-spacing: 0.06em; color: var(--pb-yellow); text-align: center; padding-top: 6px; }
+
+/* Bottom action bar */
+.pb-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--pb-line);
+    box-shadow: 0 -8px 22px rgba(20, 20, 20, 0.09);
+    backdrop-filter: blur(10px);
+}
+.pb-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 50px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.3;
+}
+.pb-bar svg { width: 19px; height: 19px; }
+.pb-bar-call { background: #F3F1EE; color: var(--pb-black); }
+.pb-bar-wa { background: var(--pb-red); color: #fff; }
+.pb-bar-branch { background: var(--pb-yellow); color: var(--pb-black); }
+
+@media (min-width: 420px) {
+    .pb-hero h1 { font-size: 28px; }
+}
+
+@media (max-width: 359px) {
+    .pb-hero h1 { font-size: 22px; }
+    .pb-hero-actions .pb-btn { font-size: 13px; padding: 0 8px; gap: 5px; }
+    .pb-brand b { font-size: 15px; }
+    .pb-brand span { font-size: 9.5px; }
+    .pb-btn.is-small { padding: 0 9px; }
+    .pb-amt { font-size: 14px; }
+}
+
+:root { --ds-page: #ffffff; --file-pad-x: 0px; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { -webkit-text-size-adjust: 100%; }
+.file-card { max-width: 520px; margin: 0 auto; background: #fff; }
+.file-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.file-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #F4EFEC; }
+.file-photo-zoom { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.pb-app { margin: 0; }
+.pb-viewer { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; background: #0a0a0a; color: #fff; }
+.pb-viewer.is-open { display: flex; }
+.pb-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; font-size: 13px; }
+.pb-viewer-close { width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.pb-viewer-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 8px; min-height: 0; }
+.pb-viewer-body img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.pb-viewer-foot { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 10px 12px 18px; }
+.pb-viewer-nav { width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 18px; cursor: pointer; }
+.pb-viewer-count { font-size: 13px; min-width: 60px; text-align: center; }
+
+@media (min-width: 560px) {
+  body { background: #F4EFEC; }
+  .file-card { min-height: 100vh; box-shadow: 0 12px 44px rgba(0,0,0,.10); }
+}
+</style>
+</head>
+<body>
+<main dir="rtl" lang="ar" class="file-card" data-width="phone"><div class="pb-app"><header class="pb-header"><img class="pb-logo" src="photos/logo.jpg" alt="لوجو برجر بريتزل" width="36" height="36"/><div class="pb-brand"><b>Pretzel Burgers</b><span>برجر بريتزل — إسكندرية والعلمين</span></div><a class="pb-btn pb-btn-red is-small" href="https://wa.me/201031995666" aria-label="اطلب على واتساب"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm0 4h7v2H7v-2z"></path></svg><span>واتساب</span></a></header><section class="pb-hero"><img src="photos/hero.jpg" alt="ستاك تلات برجر بخبز البريتزل مع فرايز على صينية خشب" width="1000" height="1046"/><div class="pb-hero-body"><span class="pb-kicker">إسكندرية · العلمين</span><h1>أول برجر بريتزل في مصر</h1><p><bdi dir="ltr">Egypt&#x27;s First Pretzel Burger</bdi></p><div class="pb-hero-actions"><a class="pb-btn pb-btn-yellow" href="https://wa.me/201031995666">اطلب على واتساب</a><a class="pb-btn pb-btn-ghost" href="#menu">شوف المنيو</a></div></div></section><section class="pb-section" id="branches"><h2 class="pb-h2"><i class="pb-dot"></i>فروعنا</h2><div class="pb-branches"><article class="pb-branch"><div class="pb-branch-head"><h3>فرع إسكندرية</h3><span class="pb-pill">سبورتنج</span></div><p class="pb-addr">٧٥ شارع الجيش، سبورتنج، كورنيش الإسكندرية</p><div class="pb-branch-actions"><a class="pb-btn pb-btn-dark" href="tel:035925817"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.5 20 4 13.5 4 5.5c0-.6.4-1 1-1h2.9c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.7 1.8z"></path></svg><span>اتصال</span><bdi class="pb-num" dir="ltr">035925817</bdi></a><div class="pb-wa-grid is-two"><a class="pb-btn pb-btn-red is-tall" href="https://wa.me/201031995666"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm0 4h7v2H7v-2z"></path></svg><span>واتساب</span><bdi class="pb-num" dir="ltr">01031995666</bdi></a><a class="pb-btn pb-btn-red is-tall" href="https://wa.me/201034988777"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm0 4h7v2H7v-2z"></path></svg><span>واتساب</span><bdi class="pb-num" dir="ltr">01034988777</bdi></a></div><a class="pb-btn pb-btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=75%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B4%D8%8C%20%D8%B3%D8%A8%D9%88%D8%B1%D8%AA%D9%86%D8%AC%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>الموقع على الخريطة</span></a></div></article><article class="pb-branch"><div class="pb-branch-head"><h3>فرع العلمين</h3><span class="pb-pill">مول جملة ماركت</span></div><p class="pb-addr">كيلو ١٠٢، مول جملة ماركت، أمام مارينا ٤، العلمين</p><div class="pb-branch-actions"><a class="pb-btn pb-btn-dark" href="tel:01119421888"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.5 20 4 13.5 4 5.5c0-.6.4-1 1-1h2.9c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.7 1.8z"></path></svg><span>اتصال</span><bdi class="pb-num" dir="ltr">01119421888</bdi></a><div class="pb-wa-grid "><a class="pb-btn pb-btn-red is-tall" href="https://wa.me/201119421888"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm0 4h7v2H7v-2z"></path></svg><span>واتساب</span><bdi class="pb-num" dir="ltr">01119421888</bdi></a></div><a class="pb-btn pb-btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%83%D9%8A%D9%84%D9%88%20102%D8%8C%20%D9%85%D9%88%D9%84%20%D8%AC%D9%85%D9%84%D8%A9%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%D8%8C%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A%D9%86"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>الموقع على الخريطة</span></a></div></article></div></section><section class="pb-section pb-menu-section" id="menu"><h2 class="pb-h2"><i class="pb-dot"></i>المنيو</h2><div class="pb-note"><p>كل الأصناف تتعمل مشوي أو مقلي — اختار المفضل لديك</p><p class="pb-note-combo">خليها كومبو <b><bdi dir="ltr">+50</bdi> جنيه</b> (فرايز + صوصين: تشيدر صوص - سويت شيلي صوص)</p></div><nav class="pb-chips" aria-label="أقسام المنيو"><a class="pb-chip" href="#chicken">تشيكن برجر</a><a class="pb-chip" href="#beef">بيف برجر</a><a class="pb-chip" href="#extras">إضافات</a><a class="pb-chip" href="#sauces">صوصات</a><a class="pb-chip" href="#drinks">مشروبات</a></nav><section class="pb-cat" id="chicken"><h3 class="pb-h3">تشيكن برجر</h3><div class="pb-items"><article class="pb-item"><h4>كلاسيك تشيكن برجر</h4><p>برجر دجاج بقطع من الطماطم، مخلل أمريكي، خس طازج، وصلصة مكرمل</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">125<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">190<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">250<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>هالبينو تشيكن برجر</h4><p>برجر دجاج مقلي بقطعة طماطم طازجة وشرائح هالبينو حارة لعشاق الطعم الحار</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">135<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">200<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">270<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>رانش تشيكن برجر</h4><p>برجر دجاج مع طماطم، مخلل، خس، وصوص رانش كريمي</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">135<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">200<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">270<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>تشيز تشيكن برجر</h4><p>برجر دجاج مغطى بطبقة موتزاريلا، خضار طازجة، صوص جبنة ناعم وشريحة جبنة</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">135<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">200<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">270<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>مشروم تشيكن برجر</h4><p>برجر دجاج مع المشروم الطازج وصوص المشروم الكريمي، طماطم، مخلل أمريكي، وخس مقرمش</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">135<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">210<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">280<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>موتزاريلا تشيكن برجر</h4><p>برجر دجاج مع أصابع الموتزاريلا الذهبية المقرمشة، طماطم، مخلل أمريكي، وخس مقرمش</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">135<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">200<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">270<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item is-row"><h4>كوردون بلو ساندويتش</h4><span class="pb-price-inline">180<span class="pb-unit">ج.م</span></span></article></div></section><section class="pb-cat" id="beef"><h3 class="pb-h3">بيف برجر</h3><div class="pb-items"><article class="pb-item"><h4>كلاسيك بيف برجر</h4><p>قطعة بيف برجر بالشطنة الخاصة مع طماطم طازجة، خس مقرمش، ومخلل</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">135<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">200<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">270<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>هالبينو بيف برجر</h4><p>برجر لحم مغطى بقطعة طماطم طازجة وشرائح هالبينو حارة لعشاق الطعم الحار</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">145<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">215<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">290<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>رانش بيف برجر</h4><p>برجر لحم مع طماطم، مخلل، خس، وصوص رانش كريمي</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">145<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">215<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">290<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>تشيز بيف برجر</h4><p>برجر بيف مغطى بطبقة موتزاريلا، خضار طازجة، صوص جبنة ناعم، وشريحة جبنة</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">145<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">215<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">290<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>مشروم بيف برجر</h4><p>برجر بيف مع المشروم الطازج، وطماطم، ومخلل أمريكي، وخس مقرمش</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">145<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">225<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">300<span class="pb-unit">ج.م</span></span></div></div></article><article class="pb-item"><h4>تكساس بيف برجر</h4><p>برجر بيف على طريقة تكساس مع بيف بيكون حار طازج، وصوص تكساس المدخن اللذيذ</p><div class="pb-prices"><div class="pb-price"><span class="pb-size" dir="ltr">M</span><span class="pb-amt">145<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">L</span><span class="pb-amt">225<span class="pb-unit">ج.م</span></span></div><div class="pb-price"><span class="pb-size" dir="ltr">King</span><span class="pb-amt">300<span class="pb-unit">ج.م</span></span></div></div></article></div></section><section class="pb-cat" id="extras"><h3 class="pb-h3">إضافات</h3><div class="pb-items"><article class="pb-item is-row"><h4>فرنش فرايز</h4><span class="pb-price-inline">50<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>بطاطس مقلية ذهبية مقرمشة</h4><span class="pb-price-inline">50<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>بطاطس مقلية بالجبن</h4><span class="pb-price-inline">75<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>تشيكن ستربس</h4><span class="pb-price-inline">120<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>أصابع موتزاريلا</h4><span class="pb-price-inline">100<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>كوردون بلو</h4><span class="pb-price-inline">150<span class="pb-unit">ج.م</span></span></article></div></section><section class="pb-cat" id="sauces"><h3 class="pb-h3">صوصات</h3><div class="pb-items"><article class="pb-item is-row"><h4>صوص تشيدر</h4><span class="pb-price-inline">25<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>صوص تكساس</h4><span class="pb-price-inline">25<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>إكسترا هالبينو</h4><span class="pb-price-inline">25<span class="pb-unit">ج.م</span></span></article></div></section><section class="pb-cat" id="drinks"><h3 class="pb-h3">مشروبات</h3><div class="pb-items"><article class="pb-item is-row"><h4>مياه صغيرة</h4><span class="pb-price-inline">20<span class="pb-unit">ج.م</span></span></article><article class="pb-item is-row"><h4>مشروبات غازية</h4><span class="pb-price-inline">30<span class="pb-unit">ج.م</span></span></article></div></section><p class="pb-menu-foot"><span>الأسعار بالجنيه المصري.</span><span>المقاسات: <bdi dir="ltr">M / L / King</bdi></span></p></section><section class="pb-section" id="gallery"><h2 class="pb-h2"><i class="pb-dot"></i>صور من المطعم</h2><div class="pb-gallery"><div class="file-photos" data-layout="grid" role="region" aria-label="صور الأكل"><button type="button" class="file-photo-zoom" aria-label="برجر بيف بخبز بريتزل مع فرايز وصوصات على خلفية حمراء، ملء الشاشة"><img src="photos/gallery-01.jpg" alt="برجر بيف بخبز بريتزل مع فرايز وصوصات على خلفية حمراء" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="واجهة فرع برجر بريتزل ليلاً مع دراجة التوصيل وطبق برجر، ملء الشاشة"><img src="photos/gallery-02.jpg" alt="واجهة فرع برجر بريتزل ليلاً مع دراجة التوصيل وطبق برجر" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="برجرين على لوح خشبي، واحد دجاج مقرمش وواحد بيف، مع هالبينو وفرايز، ملء الشاشة"><img src="photos/gallery-03.jpg" alt="برجرين على لوح خشبي، واحد دجاج مقرمش وواحد بيف، مع هالبينو وفرايز" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="برج من أربع برجرات بخبز بريتزل في يد الشيف مع فرايز، ملء الشاشة"><img src="photos/gallery-04.jpg" alt="برج من أربع برجرات بخبز بريتزل في يد الشيف مع فرايز" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="ساندويتشين دجاج مقرمش بخبز بريتزل وصوص الجبنة أمام واجهة الفرع، ملء الشاشة"><img src="photos/gallery-05.jpg" alt="ساندويتشين دجاج مقرمش بخبز بريتزل وصوص الجبنة أمام واجهة الفرع" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="أربع برجرات على صينية خشبية مع فرايز وبوكسات برجر بريتزل، ملء الشاشة"><img src="photos/gallery-06.jpg" alt="أربع برجرات على صينية خشبية مع فرايز وبوكسات برجر بريتزل" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="ساندويتش سوبر كرانش بالدجاج المقرمش وأصابع الموتزاريلا مع فرايز، ملء الشاشة"><img src="photos/gallery-07.jpg" alt="ساندويتش سوبر كرانش بالدجاج المقرمش وأصابع الموتزاريلا مع فرايز" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="برجرين بالهالبينو الحار على لوح خشبي مع فرايز وصوص، ملء الشاشة"><img src="photos/gallery-08.jpg" alt="برجرين بالهالبينو الحار على لوح خشبي مع فرايز وصوص" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="برجرين مركبين فوق بعض بخبز بريتزل مع صوص وفرايز، ملء الشاشة"><img src="photos/gallery-09.jpg" alt="برجرين مركبين فوق بعض بخبز بريتزل مع صوص وفرايز" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="طبق برجرات وفرايز على البحر، ملء الشاشة"><img src="photos/gallery-10.jpg" alt="طبق برجرات وفرايز على البحر" loading="lazy"/></button><button type="button" class="file-photo-zoom" aria-label="بطاطس بالجبنة السايحة أمام واجهة برجر بريتزل، ملء الشاشة"><img src="photos/gallery-11.jpg" alt="بطاطس بالجبنة السايحة أمام واجهة برجر بريتزل" loading="lazy"/></button></div></div></section><footer class="pb-footer"><div class="pb-foot-brand"><img class="pb-logo is-foot" src="photos/logo.jpg" alt="" width="44" height="44"/><div><b>Pretzel Burgers</b><span>أول برجر بخبز البريتزل في مصر</span></div></div><div class="pb-foot-branch"><b>فرع إسكندرية</b><span>٧٥ شارع الجيش، سبورتنج، كورنيش الإسكندرية</span><span class="pb-foot-nums"><a href="tel:035925817" dir="ltr">035925817</a><a href="tel:01031995666" dir="ltr">01031995666</a><a href="tel:01034988777" dir="ltr">01034988777</a></span></div><div class="pb-foot-branch"><b>فرع العلمين</b><span>كيلو ١٠٢، مول جملة ماركت، أمام مارينا ٤، العلمين</span><span class="pb-foot-nums"><a href="tel:01119421888" dir="ltr">01119421888</a></span></div><p class="pb-foot-line" dir="ltr">Egypt&#x27;s First Pretzel Burger</p></footer><nav class="pb-bar" aria-label="تواصل سريع"><a class="pb-bar-call" href="tel:035925817"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.5 20 4 13.5 4 5.5c0-.6.4-1 1-1h2.9c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.7 1.8z"></path></svg><span>اتصال</span></a><a class="pb-bar-wa" href="https://wa.me/201031995666"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm0 4h7v2H7v-2z"></path></svg><span>واتساب</span></a><a class="pb-bar-branch" href="#branches"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>الفروع</span></a></nav></div></main>
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.file-photo-zoom'));
+  if (!btns.length) return;
+  var i = 0;
+  var viewer = document.createElement('div');
+  viewer.className = 'pb-viewer';
+  viewer.innerHTML = '<div class="pb-viewer-bar"><button class="pb-viewer-close" aria-label="إغلاق">&times;</button><span>Pretzel Burgers</span><span style="width:40px"></span></div>' +
+    '<div class="pb-viewer-body"><img alt=""></div>' +
+    '<div class="pb-viewer-foot"><button class="pb-viewer-nav" aria-label="الصورة السابقة">&#8250;</button><span class="pb-viewer-count"></span><button class="pb-viewer-nav" aria-label="الصورة التالية">&#8249;</button></div>';
+  document.body.appendChild(viewer);
+  var img = viewer.querySelector('img');
+  var count = viewer.querySelector('.pb-viewer-count');
+  function show(n) {
+    i = (n + btns.length) % btns.length;
+    var src = btns[i].querySelector('img');
+    img.src = src.src;
+    img.alt = src.alt || '';
+    count.textContent = (i + 1) + ' من ' + btns.length;
+  }
+  function open(n) { show(n); viewer.classList.add('is-open'); document.documentElement.style.overflow = 'hidden'; }
+  function close() { viewer.classList.remove('is-open'); document.documentElement.style.overflow = ''; }
+  btns.forEach(function (b, n) { b.addEventListener('click', function () { open(n); }); });
+  viewer.querySelector('.pb-viewer-close').addEventListener('click', close);
+  var navs = viewer.querySelectorAll('.pb-viewer-nav');
+  navs[0].addEventListener('click', function () { show(i + 1); });
+  navs[1].addEventListener('click', function () { show(i - 1); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('pb-viewer-body')) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!viewer.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(i - 1);
+    if (e.key === 'ArrowLeft') show(i + 1);
+  });
+})();
+</script>
+</body>
+</html>
